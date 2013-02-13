@@ -3,11 +3,8 @@
 ./openocd -f openocd.cfg
 
 In the above statement, of the configuration file name is 'openocd.cfg' then there is no need to explicitly specify '-f' option.
-This will start GDB server & Openocd server. It waits for opened command line to be open.
--------------------------------------------
---- login with - telnet localhost 4444  ---
---- GDB Port Number 3333 ------------------
--------------------------------------------
+This will start GDB server (port 3333) & Openocd server (port 4444). 
+It waits for opened command line to be open.
 
 ## Terminal 2:
 telnet localhost 4444
