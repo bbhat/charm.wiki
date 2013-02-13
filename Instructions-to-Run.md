@@ -19,6 +19,6 @@ _load_image /Users/b_bhat/TQ2440/git/charm/build/debug-tq2440/tq2440.elf 0x00000
 ## Terminal 3:
 You may want to GDB to the target. You may optionally specify '-tui' option to start 'textual user interface':
 
-_arm-elf-gdb /Users/b_bhat/TQ2440/git/charm/build/debug-tq2440/tq2440.elf -tui__
+_arm-elf-gdb /Users/b_bhat/TQ2440/git/charm/build/debug-tq2440/tq2440.elf -tui_
 
 _(gdb) target remote :3333_
