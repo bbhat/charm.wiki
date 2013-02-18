@@ -10,6 +10,7 @@ chARM is a Real-Time Operating System developed from scratch that runs on ARM pl
 * Periodic threads are scheduled using Earliest Deadline First (EDF) algorithm. The EDF algorithm is superior to Rate Monotonic Algorithm as it guarantees the schedulability under higher CPU utilization
 * Has built in support to accumulate run-time statistics about various Operating System parameters, CPU utilization. 
 * Keeps track of per task statistics such as accumulated run time, deadline miss count, Budget exceeded count etc.
+* 
 
 
 
