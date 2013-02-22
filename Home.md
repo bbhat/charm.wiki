@@ -32,5 +32,7 @@ https://github.com/bbhat/charm/wiki/Instructions-to-Run
 
 ## Loading and Executing Programs
 
+Please see instructions in the following page:
+https://github.com/bbhat/charm/wiki/Instructions-to-Run
 
 ## GDB Setup
