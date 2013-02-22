@@ -19,10 +19,15 @@ chARM is a Real-Time Operating System developed from scratch that runs on ARM pl
 
 I have tried to setup a full fledged debug environment using only open source tools. 
 I am using a J-Link debugger HW to connect to the board. Then 'OpenOCD' debugger software is used to control the target and run a GDB server. The Open On-Chip Debugger (OpenOCD) is a open source project which aims to provide debugging, in-system programming and boundary-scan testing for embedded target devices. Further details about this project can be found at [http://openocd.sourceforge.net/doc/html/About.html](http://openocd.sourceforge.net/doc/html/About.html).
+
 OpenOCD needs a configuration file that has details about the target (processor, board etc) and instructions  to reset the target, configure memory controllers etc. I have created this configuration file for TQ2440 development board. This can be found at scripts/tq2440/openocd.cfg.
+
 Nice thing about this debug environment is that it gives full read/write access to the target processor, its registers, target memory etc. It can download programs to SRAM / SDRAM. It can program NAND and NOR flash on the board.
+
 Further, the OpenOCD provides a GDB server. We can do live debugging using breakpoints, step into source / assembly, watch variables / registers etc.
 These kind of flexibility and no-limitations can not be achieved by many 3rd party / commercial tools !
+
+Further details about building this debug environment is given in other wiki pages here.
 
 ## Loading and Executing Programs
 
