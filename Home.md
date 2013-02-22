@@ -28,7 +28,6 @@ Further, the OpenOCD provides a GDB server. We can do live debugging using break
 These kind of flexibility and no-limitations can not be achieved by many 3rd party / commercial tools !
 
 Further details about building this debug environment is given in other wiki pages here.
-https://github.com/bbhat/charm/wiki/Instructions-to-Run
 
 ## Loading and Executing Programs
 
