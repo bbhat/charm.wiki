@@ -37,8 +37,12 @@ https://github.com/bbhat/charm/wiki/Instructions-to-Run
 ## GDB Setup
 
 
-## Tips for better performance
+## Configuration Tips for better performance
+
+* In os_config.h make sure you select the right options to include absolutely required functionality and debugging options.
 
 * Giving the period and deadline same for periodic tasks, it reduces the number of interrupts generated while scheduling. Because the OS need not setup a separate interrupt for the deadline expiry as the deadline and the next period begins at the same time.
 
 * While specifying phase for periodic tasks, giving a value of 0 reduces the number of interrupts. Another equally good option is to specify a value such that the phase matches the period begin time of some other periodic task in the system. This way the OS generates a single interrupt for both events.
+
+* While specifying periodic tasks, if the relative periods of the task are multiples of each other, it reduces the number of interrupts too. This allows multiple tasks to be serviced within one timer interrupt.
