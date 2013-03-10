@@ -15,6 +15,7 @@ chARM is a Real-Time Operating System developed from scratch that runs on ARM pl
 * Because the RTOS programs the main OS timer each time, the is a possibility of very slow drift. In order to eliminate this drift completely, it optionally makes use of a second fixed interval timer which triggers every 1 second. At each 1 second interval, the main OS clock re-synchronizes itself to make the drift zero.
 * The OS context switch event interrupts are measured to take < 20 micro seconds. The actual time taken by the OS timer interrupt depends on the number of ready tasks at a given time.
 
+## Processes
 
 ## Setting up debug environment
 
