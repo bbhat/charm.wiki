@@ -16,6 +16,9 @@ chARM is a Real-Time Operating System developed from scratch that runs on ARM pl
 * The OS context switch event interrupts are measured to take < 20 micro seconds. The actual time taken by the OS timer interrupt depends on the number of ready tasks at a given time.
 
 ## Processes
+Please read the following page to know how chARM implements processes:
+
+https://github.com/bbhat/charm/wiki/Processes
 
 ## Setting up debug environment
 
