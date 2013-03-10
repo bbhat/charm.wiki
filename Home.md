@@ -17,7 +17,6 @@ chARM is a Real-Time Operating System developed from scratch that runs on ARM pl
 
 ## Processes
 Please read the following page to know how chARM implements processes:
-
 https://github.com/bbhat/charm/wiki/Processes
 
 ## Setting up debug environment
