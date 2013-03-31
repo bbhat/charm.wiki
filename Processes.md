@@ -1,6 +1,7 @@
 # Processes
 
-The chARM RTOS allows creation of processes. The concept of processes in this RTOS is much simplified to be suitable for embedded systems. In a traditional OS, each process is compiled and loaded separately and independently. However in a real-time system, we will know all the processes that will be run on the system before hand. Also the capability to dynamically load processes at run-time is generally not needed and desirable in a real-time system. Generally embedded systems run same set of processes as long as they are powered on. These requirements allow us to keep the process implementation simple and light weight.
+The chARM RTOS allows creation of processes. Using processes is optional. It is possible to create tasks under the default kernel process and do everything in those tasks if desired.
+The concept of processes in this RTOS is much simplified to be suitable for embedded systems. In a traditional OS, each process is compiled and loaded separately and independently. However in a real-time system, we will know all the processes that will be run on the system before hand. Also the capability to dynamically load processes at run-time is generally not needed and desirable in a real-time system. Generally embedded systems run same set of processes as long as they are powered on. These requirements allow us to keep the process implementation simple and light weight.
 
 Here is how chARM implements processes:
 * The entire RTOS along with all processes is compiled and linked as a single executable. This means that even though you can create multiple processes, they all share the same naming space.
