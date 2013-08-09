@@ -17,7 +17,9 @@ http://www.ellert.se/twain-sane/
 ####Step3: Building for JLink
 
 ./configure --enable-jlink
+
 make
+
 sudo make install
 
 ####Configuration:
