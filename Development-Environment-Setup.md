@@ -1,4 +1,4 @@
-# Installing GCC
+### # Installing GCC
 
 You can download the latest GCC ARM suite for Mac at the following site:
 
