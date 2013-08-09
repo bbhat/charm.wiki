@@ -3,3 +3,25 @@
 You can download the latest GCC ARM suite for Mac at the following site:
 
 http://crossgcc.rts-software.org/doku.php?id=gcc-arm
+
+### OpenOCD for Mac
+
+####Step 1: Download source code 
+from: http://sourceforge.net/projects/openocd
+
+
+####Step2: Get libusb package
+The JLink build requires libusb package for Mac. Install both Binary and SDK for libusb for Mac from. Usually you will have to build it from the source but this link has provided pre-built package.
+http://www.ellert.se/twain-sane/
+
+####Building for JLink
+
+./configure --enable-jlink
+make
+sudo make install
+
+####Configuration:
+
+I have already created ‘openocd.cfg’ with all necessary configuration information for the TQ2440 board. This has all NOR/NAND flash info as well. 
+
+http://openocd.sourceforge.net/doc/html/Config-File-Guidelines.html
