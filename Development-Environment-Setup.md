@@ -14,7 +14,7 @@ from: http://sourceforge.net/projects/openocd
 The JLink build requires libusb package for Mac. Install both Binary and SDK for libusb for Mac from. Usually you will have to build it from the source but this link has provided pre-built package.
 http://www.ellert.se/twain-sane/
 
-####Building for JLink
+####Step3: Building for JLink
 
 ./configure --enable-jlink
 make
