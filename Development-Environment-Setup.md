@@ -1,8 +1,14 @@
-### # Installing GCC
+###Installing GCC
 
 You can download the latest GCC ARM suite for Mac at the following site:
 
 http://crossgcc.rts-software.org/doku.php?id=gcc-arm
+
+###Install Xcode
+Then go to Xcode->Preferences->downloads->Install command line tools
+
+###Install MacPorts
+http://www.macports.org/install.php
 
 ### OpenOCD for Mac
 
