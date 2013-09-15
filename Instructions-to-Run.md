@@ -22,3 +22,7 @@ You may want to GDB to the target. You may optionally specify '-tui' option to s
 _arm-elf-gdb /Users/b_bhat/TQ2440/git/charm/build/debug-tq2440/tq2440.elf -tui_
 
 _(gdb) target remote :3333_
+
+## Writing Boot to SD card
+Insert the SD card into the Mac
+Then run either "make write2sd" or "make write2sd CONFIG=release" to build the new boot and program it into SD card
