@@ -34,7 +34,10 @@ chARM is a Realtime Operating System developed from scratch that runs on ARM pla
 * The git repository has all the necessary tools & scripts to enable connecting and debugging using JLink & OpenOCD
 
 
-## Mini210s Development Board
+### Mini210s Development Board
 
 [Mini210s | S5PV210 ARM Cortex-A8 Board](http://www.friendlyarm.net/products/mini210s)
-![Mini210s](/Users/b_bhat/Desktop/Screen Shot 2013-10-19 at 1.49.42 AM.png)
+
+### Mini2440 / TQ2440 Development Board
+
+[Mini2440 | S3C2440 ARM9 Board](http://www.friendlyarm.net/products/mini2440)
