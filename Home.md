@@ -2,51 +2,33 @@
 
 ## Goal
  
-chARM is a Real-Time Operating System developed from scratch that runs on ARM platform. chARM implements Earliest Deadline First (EDF) scheduling algorithm. Its periodic threading model allows creating tasks with arbitrary period, budget, deadline and phase having granularity of few microseconds. It attempts to reduce the context switch time to absolute minimum when periodic tasks finish before their deadline by not storing all registers. chARM currently runs on TQ2440 development board that has Samsung's S3C2440 SOC.
+chARM is a Realtime Operating System developed from scratch that runs on ARM platform. chARM implements Earliest Deadline First (EDF) scheduling algorithm. Its periodic threading model allows creating tasks with arbitrary period, budget, deadline and phase having granularity and accuracy of few microseconds. chARM currently runs on Mini210s development board which has Samsung S5PV210 SOC with Cortex-A8 core operating at 1GHz. It also runs on TQ2440 development board which has Samsung S3C2440 SOC. Each application in chARM is compiled and built independently from the kernel. A ramdisk File System image is prepared with all applications, data and loaded by the kernel when it starts. The main goal of this OS is to be able to use it in safety critical hard realtime applications. This repository is self contained and has all the tools and scripts necessary to build, run this OS and also debug using GDB. Work is in progress to add MMU support.
 
 ## Main Features of the RTOS
-* From the beginning, one of the main goal was to keep the RTOS highly configurable. Most features of the OS can be enabled or disabled using compile time macros. This allows the developer to optimize the OS for smaller code size / lesser data / faster execution time / higher debug-ability or more features.
-* The RTOS supports both periodic & aperiodic threads.
-* Periodic threads are scheduled using Earliest Deadline First (EDF) algorithm. The EDF algorithm is superior to Rate Monotonic Algorithm as it guarantees the schedulability under higher CPU utilization
-* Has built in support to accumulate run-time statistics about various Operating System parameters, CPU utilization. 
-* Keeps track of per task statistics such as accumulated run time, deadline miss count, Budget exceeded count etc.
-* The RTOS makes use of a single hardware timer to control all EDF parameters (Period / Deadline / Budget / Phase). There is no single fixed timer interrupts in this RTOS. At each timer event, the RTOS computes when the next interrupt needs to be generated based on the current set of ready and waiting tasks.
-* It configures the timer tick at a very high resolution (1.8963 uSec) to get good granularity. It smartly works around the resulting issue of smaller maximum interval while using 16 bit timers.
-* Because the RTOS programs the main OS timer each time, the is a possibility of very slow drift. In order to eliminate this drift completely, it optionally makes use of a second fixed interval timer which triggers every 1 second. At each 1 second interval, the main OS clock re-synchronizes itself to make the drift zero.
-* The OS context switch event interrupts are measured to take < 20 micro seconds. The actual time taken by the OS timer interrupt depends on the number of ready tasks at a given time.
+* From the beginning, one of the main goal was to keep the RTOS highly configurable. Most features of the OS can be enabled or disabled using compile time macros. This allows the us to optimize the OS for smaller code / memory / faster execution time / higher debug-ability or more features.
 
-## Processes
-Please read the following page to know how chARM implements processes:
-https://github.com/bbhat/charm/wiki/Processes
+* The RTOS supports both periodic & aperiodic threads. This provides a great flexibility to write applications that make use of both periodic and priority based tasks.
 
-## Setting up debug environment
+* Periodic threads are scheduled using Earliest Deadline First (EDF) algorithm. The EDF algorithm is superior to Rate Monotonic Algorithm as it guarantees the schedulability under higher CPU utilization. The order in which different tasks having the same period run can also be easily controlled. So by intelligently creating tasks with right values, we can achive synchronization without using locks.
 
-I have tried to setup a full fledged debug environment using only open source tools. 
-I am using a J-Link debugger HW to connect to the board. Then 'OpenOCD' debugger software is used to control the target and run a GDB server. The Open On-Chip Debugger (OpenOCD) is a open source project which aims to provide debugging, in-system programming and boundary-scan testing for embedded target devices. Further details about this project can be found at [http://openocd.sourceforge.net/doc/html/About.html](http://openocd.sourceforge.net/doc/html/About.html).
+* Each application in chARM is compiled and built independently from the kernel. 
 
-OpenOCD needs a configuration file that has details about the target (processor, board etc) and instructions  to reset the target, configure memory controllers etc. I have created this configuration file for TQ2440 development board. This can be found at scripts/tq2440/openocd.cfg.
+* A ramdisk File System image is prepared with all applications, data and loaded by the kernel when it starts. This provides a read-only file system in chARM at run time.
 
-Nice thing about this debug environment is that it gives full read/write access to the target processor, its registers, target memory etc. It can download programs to SRAM / SDRAM. It can program NAND and NOR flash on the board.
+* The OS accumulates run-time statistics about various Operating System parameters such as CPU / Memory utilization etc. This can be disabled using configuration parameters.
 
-Further, the OpenOCD provides a GDB server. We can do live debugging using breakpoints, step into source / assembly, watch variables / registers etc.
-These kind of flexibility and no-limitations can not be achieved by many 3rd party / commercial tools !
+* There is a 'System Monitor' application which can be used to display oervall OS statistics and per task statistics such as accumulated run time, deadline miss count, Budget exceeded count etc.
 
-Further details about building this debug environment is given in other wiki pages here.
+* The RTOS makes use of two timers one of which is a fixed interval periodic timer, another is a variable interval timer which is used to track the budget / deadline. The fixed interval timer used for tracking period / phase gurantees that there are no time drifts.
 
-## Loading and Executing Programs
+* The RTOS supports zero context store for periodic tasks which means for those periodic tasks which complete before its deadline / budget expiry it stores minimal context information. This is possible because each periodic task does not need to retain its registers between two periods.
 
-Please see instructions in the following page:
-https://github.com/bbhat/charm/wiki/Instructions-to-Run
+* Usually when each applications have their own address space, switching between tasks of different applications incur high cost which includes flushing instruction / data caches / TLBs etc. This time can run into few milliseconds. But chARM does this in a different way to provide least context switch time. Basically the total of 4GB address space is allocated to different applications & the kernel at the design time. Each application has non-overlapping address range allocated to it from the total 4GB address space. The page tables are setup in such a way that each application can access only its address range. This implementation means, we don't have to flush the caches or the TLBs. The total of 4GB is not a limiting factor in Embedded systems !
 
-## GDB Setup
+* MMU support is being added. This enables paging and memory protection.
 
+* Eventually I intend to add support for graphics using OpenGL
 
-## Configuration Tips for better performance
+* Currently this RTOS runs on Mini210s & TQ2440 development boards. The timing and accuracy of the scheduled has been excellent.
 
-* In os_config.h make sure you select the right options to include absolutely required functionality and debugging options.
-
-* Giving the period and deadline same for periodic tasks, it reduces the number of interrupts generated while scheduling. Because the OS need not setup a separate interrupt for the deadline expiry as the deadline and the next period begins at the same time.
-
-* While specifying phase for periodic tasks, giving a value of 0 reduces the number of interrupts. Another equally good option is to specify a value such that the phase matches the period begin time of some other periodic task in the system. This way the OS generates a single interrupt for both events.
-
-* While specifying periodic tasks, if the relative periods of the task are multiples of each other, it reduces the number of interrupts too. This allows multiple tasks to be serviced within one timer interrupt.
+* The git repository has all the necessary tools & scripts to enable connecting and debugging using JLink & OpenOCD
