@@ -38,3 +38,4 @@ chARM is a Realtime Operating System developed from scratch that runs on ARM pla
 
 [Mini210 | S5PV210 ARM Cortex-A8 Board](http://www.friendlyarm.net/products/mini210)
 
+![Mini210s](/Users/b_bhat/Desktop/Screen Shot 2013-10-19 at 1.49.42 AM.png)
