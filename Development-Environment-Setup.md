@@ -22,7 +22,7 @@ http://www.ellert.se/twain-sane/
 
 ####Step3: Building for JLink
 
-./configure --enable-jlink
+./configure --enable-jlink --disable-werror
 
 If you get errors, then first try getting the openocd from mac ports ("sudo port install openocd") and then retry building openocd using latest sources
 
