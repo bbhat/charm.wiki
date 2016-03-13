@@ -24,6 +24,8 @@ http://www.ellert.se/twain-sane/
 
 ./configure --enable-jlink
 
+If you get errors, then first try getting the openocd from mac ports ("sudo port install openocd") and then retry building openocd using latest sources
+
 make
 
 sudo make install
